@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sajid Ali — Video Editor crafting cinematic stories with narrative precision. Explore the showreel and selected reels." />
+  <title>Sajid Ali — Video Editor</title>
+
+  <!-- Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;1,400&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       1. STICKY NAVBAR
+       ════════════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+
+      <!-- Logo badge — replace "S" and "SAJID ALI" with your own if needed -->
+      <a href="#" class="navbar__logo" aria-label="Sajid Ali home">
+        <span class="navbar__logo-badge" aria-hidden="true">S</span>
+        <span class="navbar__logo-text">Sajid Ali</span>
+      </a>
+
+      <!-- Centred pill navigation -->
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Right CTA -->
+      <a href="#contact" class="navbar__cta">Hire Me →</a>
+
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       2. HERO SECTION
+       ════════════════════════════════════════════════════════ -->
+  <section class="hero" id="work" aria-labelledby="hero-heading">
+    <div class="container hero__grid">
+
+      <!-- ── Left column ── -->
+      <div class="hero__left">
+
+        <!-- Eyebrow: play icon + role labels -->
+        <div class="hero__eyebrow">
+          <div class="hero__play" aria-hidden="true">▶</div>
+          <div class="hero__eyebrow-labels">
+            <!-- [PLACEHOLDER] Role label -->
+            <span class="label-tag">Creative Director</span>
+            <!-- [PLACEHOLDER] Curated-by label -->
+            <span class="label-tag" style="color: var(--clr-ink); font-weight: 700;">Curated by Sajid Ali</span>
+          </div>
+        </div>
+
+        <!-- Main heading -->
+        <h1 id="hero-heading" class="display-heading hero__heading">Video<br/>Editor</h1>
+
+        <!-- [PLACEHOLDER] Tagline paragraph -->
+        <p class="body-italic hero__tagline">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, crafting every frame with intent.
+        </p>
+
+        <!-- Feature blurbs -->
+        <div class="hero__features">
+          <!-- [PLACEHOLDER] Feature 1 -->
+          <div class="hero__feature">
+            <span class="hero__feature-value">00+</span>
+            <span class="label-tag">Placeholder Stat One</span>
+            <!-- [PLACEHOLDER] blurb text -->
+            <p style="font-size: 0.8rem; color: var(--clr-muted); max-width: 16ch;">Lorem ipsum dolor sit amet consectetur.</p>
+          </div>
+          <!-- [PLACEHOLDER] Feature 2 -->
+          <div class="hero__feature">
+            <span class="hero__feature-value">00+</span>
+            <span class="label-tag">Placeholder Stat Two</span>
+            <!-- [PLACEHOLDER] blurb text -->
+            <p style="font-size: 0.8rem; color: var(--clr-muted); max-width: 16ch;">Adipiscing elit sed do eiusmod tempor.</p>
+          </div>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="hero__cta">
+          <!-- Primary pill button -->
+          <a href="#contact" class="btn-primary" id="hero-cta-primary">
+            Initiate Project
+          </a>
+          <!-- Ghost text link — [PLACEHOLDER] replace href with actual CV file -->
+          <a href="#" class="btn-ghost" id="hero-cta-cv" aria-label="Download Curriculum Vitae">
+            Curriculum Vitae
+            <!-- Download icon (↓) -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+        </div>
+
+      </div><!-- /hero__left -->
+
+      <!-- ── Right column: portrait + tool badges ── -->
+      <div class="hero__right">
+
+        <!-- [PLACEHOLDER] Portrait image — replace div with <img> when ready -->
+        <div class="placeholder-box hero__portrait" role="img" aria-label="Portrait placeholder">
+          Portrait<br/>Placeholder
+        </div>
+
+        <!-- Floating tool badge icons -->
+        <div class="hero__badges" aria-hidden="true">
+          <!-- [PLACEHOLDER] Clapperboard -->
+          <div class="hero__badge hero__badge--clap">🎬<br/>Clap</div>
+          <!-- [PLACEHOLDER] Scissors -->
+          <div class="hero__badge hero__badge--cut">✂️<br/>Cut</div>
+          <!-- [PLACEHOLDER] Play -->
+          <div class="hero__badge hero__badge--play">▶<br/>Play</div>
+          <!-- [PLACEHOLDER] Premiere Pro -->
+          <div class="hero__badge hero__badge--pr">Pr</div>
+          <!-- [PLACEHOLDER] After Effects -->
+          <div class="hero__badge hero__badge--ae">Ae</div>
+        </div>
+
+      </div><!-- /hero__right -->
+
+    </div><!-- /container -->
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       3. STATS BAR (black)
+       ════════════════════════════════════════════════════════ -->
+  <section class="stats-bar" aria-label="Key statistics">
+    <div class="container">
+      <div class="stats-bar__grid">
+
+        <!-- [PLACEHOLDER] Stat 1 -->
+        <div class="stats-bar__item reveal">
+          <span class="stats-bar__number">00K+</span>
+          <span class="stats-bar__label">Label One</span>
+        </div>
+
+        <!-- [PLACEHOLDER] Stat 2 -->
+        <div class="stats-bar__item reveal">
+          <span class="stats-bar__number">00%</span>
+          <span class="stats-bar__label">Label Two</span>
+        </div>
+
+        <!-- [PLACEHOLDER] Stat 3 -->
+        <div class="stats-bar__item reveal">
+          <span class="stats-bar__number">000+</span>
+          <span class="stats-bar__label">Label Three</span>
+        </div>
+
+        <!-- [PLACEHOLDER] Stat 4 -->
+        <div class="stats-bar__item reveal">
+          <span class="stats-bar__number">00B+</span>
+          <span class="stats-bar__label">Label Four</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       4. SOCIAL / CONTACT STRIP
+       ════════════════════════════════════════════════════════ -->
+  <aside class="social-strip" aria-label="Social media and contact">
+    <div class="container social-strip__inner">
+
+      <div class="social-strip__links">
+        <!-- [PLACEHOLDER] Replace # with actual social URLs -->
+        <a href="#" class="social-strip__link" aria-label="Facebook">
+          <!-- Simple F icon via text -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook
+        </a>
+        <a href="#" class="social-strip__link" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+          YouTube
+        </a>
+        <a href="#" class="social-strip__link" aria-label="Twitter / X">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+      </div>
+
+      <!-- [PLACEHOLDER] Replace with real email -->
+      <a href="mailto:email@example.com" class="social-strip__email">email@example.com</a>
+
+    </div>
+  </aside>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       5. NARRATIVE PRECISION SECTION
+       ════════════════════════════════════════════════════════ -->
+  <section class="narrative" id="about" aria-labelledby="narrative-heading">
+    <div class="container narrative__grid">
+
+      <!-- Left: big heading -->
+      <div class="reveal">
+        <span class="label-tag" style="display:block; margin-bottom: 1rem;">— The Craft</span>
+        <h2 id="narrative-heading" class="display-heading narrative__heading">
+          Narrative<br/>Precision
+        </h2>
+      </div>
+
+      <!-- Right: body + button -->
+      <div class="narrative__right reveal">
+        <!-- [PLACEHOLDER] Body paragraph -->
+        <p class="body-italic narrative__body">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        </p>
+        <!-- [PLACEHOLDER] Replace # with actual showreel link -->
+        <a href="#" class="btn-primary" id="narrative-showreel-btn">
+          Explore Full Showreel
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       6. SELECTED REELS — 3-card grid
+       ════════════════════════════════════════════════════════ -->
+  <section class="reels" id="process" aria-labelledby="reels-heading">
+    <div class="container">
+
+      <div class="reels__header reveal">
+        <div>
+          <span class="label-tag" style="display:block; margin-bottom: 0.5rem;">Selected Work</span>
+          <h2 id="reels-heading" class="display-heading" style="font-size: clamp(1.8rem, 4vw, 3rem);">Selected<br/>Reels</h2>
+        </div>
+        <!-- [PLACEHOLDER] Link to full portfolio -->
+        <a href="#" class="btn-ghost" id="reels-view-all-btn">View All →</a>
+      </div>
+
+      <div class="reels__grid">
+
+        <!-- ── Card 1 ── [PLACEHOLDER] Replace with real project data -->
+        <article class="card reveal" aria-label="Project: Project Title Here">
+          <div class="placeholder-box card__thumb" role="img" aria-label="Project thumbnail placeholder">
+            Thumbnail<br/>Placeholder
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="label-tag">Commercial</span><!-- [PLACEHOLDER] Category -->
+              <span class="label-tag">2025</span><!-- [PLACEHOLDER] Year -->
+            </div>
+            <h3 class="card__title">Project Title Here</h3><!-- [PLACEHOLDER] Title -->
+            <p style="font-size: 0.8rem; color: var(--clr-muted);">Lorem ipsum dolor sit amet consectetur adipiscing elit sed.</p><!-- [PLACEHOLDER] desc -->
+            <a href="#" class="card__view" aria-label="View project Project Title Here" id="card-view-1">
+              View Project
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ── Card 2 ── [PLACEHOLDER] Replace with real project data -->
+        <article class="card reveal" aria-label="Project: Project Title Here">
+          <div class="placeholder-box card__thumb" role="img" aria-label="Project thumbnail placeholder" style="background: #BFBDBA;">
+            Thumbnail<br/>Placeholder
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="label-tag">Music Video</span><!-- [PLACEHOLDER] Category -->
+              <span class="label-tag">2025</span><!-- [PLACEHOLDER] Year -->
+            </div>
+            <h3 class="card__title">Project Title Here</h3><!-- [PLACEHOLDER] Title -->
+            <p style="font-size: 0.8rem; color: var(--clr-muted);">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris.</p><!-- [PLACEHOLDER] desc -->
+            <a href="#" class="card__view" aria-label="View project Project Title Here" id="card-view-2">
+              View Project
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ── Card 3 ── [PLACEHOLDER] Replace with real project data -->
+        <article class="card reveal" aria-label="Project: Project Title Here">
+          <div class="placeholder-box card__thumb" role="img" aria-label="Project thumbnail placeholder" style="background: #C8C6C0;">
+            Thumbnail<br/>Placeholder
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="label-tag">Documentary</span><!-- [PLACEHOLDER] Category -->
+              <span class="label-tag">2024</span><!-- [PLACEHOLDER] Year -->
+            </div>
+            <h3 class="card__title">Project Title Here</h3><!-- [PLACEHOLDER] Title -->
+            <p style="font-size: 0.8rem; color: var(--clr-muted);">Duis aute irure dolor in reprehenderit in voluptate velit esse.</p><!-- [PLACEHOLDER] desc -->
+            <a href="#" class="card__view" aria-label="View project Project Title Here" id="card-view-3">
+              View Project
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div><!-- /reels__grid -->
+    </div><!-- /container -->
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       7. TESTIMONIAL
+       ════════════════════════════════════════════════════════ -->
+  <section class="testimonial" aria-label="Client testimonial">
+    <div class="container">
+
+      <div class="testimonial__card reveal">
+        <div class="testimonial__left">
+          <!-- Decorative quote mark -->
+          <span class="testimonial__quote-mark" aria-hidden="true">"</span>
+
+          <!-- [PLACEHOLDER] Testimonial quote -->
+          <blockquote class="testimonial__text">
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit."
+          </blockquote>
+
+          <div class="testimonial__author">
+            <!-- [PLACEHOLDER] Client name -->
+            <span class="testimonial__name">Client Name Here</span>
+            <!-- [PLACEHOLDER] Client role/company -->
+            <span class="testimonial__role">Role · Company Name</span>
+          </div>
+        </div>
+
+        <!-- [PLACEHOLDER] Avatar — replace div with <img> when ready -->
+        <div class="testimonial__avatar" role="img" aria-label="Client avatar placeholder">
+          Avatar
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       8. START A DIALOGUE — Contact Form
+       ════════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="container contact__inner">
+
+      <!-- Left: heading + subtext -->
+      <div class="contact__left reveal">
+        <span class="label-tag" style="display:block; margin-bottom: 0.5rem;">Get In Touch</span>
+        <h2 id="contact-heading" class="display-heading contact__heading">
+          Start a<br/>Dialogue
+        </h2>
+        <!-- [PLACEHOLDER] Subtext -->
+        <p class="body-italic contact__subtext">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reach out and let's craft something extraordinary together.
+        </p>
+      </div>
+
+      <!-- Right: form card -->
+      <!-- Note: action="#" is a placeholder — replace with real form endpoint -->
+      <form class="form-card reveal" action="#" method="post" novalidate id="contact-form" aria-label="Contact form">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label" for="contact-name">Full Name</label>
+          <input
+            class="form-input"
+            type="text"
+            id="contact-name"
+            name="name"
+            autocomplete="name"
+            placeholder="Your full name"
+            required
+          />
+        </div>
+
+        <!-- Email — type="email" triggers browser validation + mobile keyboard -->
+        <div class="form-group">
+          <label class="form-label" for="contact-email">Email Address</label>
+          <input
+            class="form-input"
+            type="email"
+            id="contact-email"
+            name="email"
+            autocomplete="email"
+            placeholder="email@example.com"
+            required
+          />
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <label class="form-label" for="contact-message">Your Message</label>
+          <textarea
+            class="form-textarea"
+            id="contact-message"
+            name="message"
+            placeholder="Tell me about your project…"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="contact-submit" style="align-self: flex-start;">
+          Send Message
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       9. FOOTER
+       ════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+
+      <!-- Copyright — year is hardcoded per spec -->
+      <p class="footer__copy">© 2026 Sajid Ali. All rights reserved.</p>
+
+      <!-- [PLACEHOLDER] Footer links — replace # with real URLs -->
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </nav>
+
+    </div>
+  </footer>
+
+</body>
+</html>
