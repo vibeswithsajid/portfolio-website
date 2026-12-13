@@ -11,8 +11,36 @@
     email: 'workwithsajid24@gmail.com',
     whatsapp: '919739831974',          // country code + number, no + or spaces
     whatsappText: 'Hi Sajid, I saw your site and want Reels edited for my brand.',
-    calUrl: 'https://cal.com/sajid-ali/15min'   // paste your Cal.com link here, e.g. https://cal.com/yourname/intro. Empty = booking buttons stay hidden.
+    calUrl: 'https://cal.com/sajid-ali/15min',  // paste your Cal.com link here, e.g. https://cal.com/yourname/intro. Empty = booking buttons stay hidden.
+    ga4: 'G-D3XHE0Z97M'                                   // Google Analytics 4 Measurement ID, e.g. 'G-AB12CD34EF'. Empty = no analytics.
   };
+
+  /* ── analytics (Google Analytics 4) ──
+     Loads only when CONFIG.ga4 is set. Counts visits on its own, and these
+     clicks as events: whatsapp_click, book_call_click, email_click,
+     footage_submit, video_open, social_click. */
+  var logEvent = function () {};
+  if (/^G-[A-Z0-9]+$/.test(CONFIG.ga4)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CONFIG.ga4);
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.ga4;
+    document.head.appendChild(ga);
+    logEvent = function (name, params) { try { window.gtag('event', name, params || {}); } catch (e) {} };
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (!el) return;
+      var sec = el.closest('section, header, footer'); var where = sec ? (sec.id || sec.className.split(' ')[0]) : 'page';
+      if (el.hasAttribute('data-wa')) logEvent('whatsapp_click', { location: where });
+      else if (el.hasAttribute('data-cal')) logEvent('book_call_click', { location: where });
+      else if (el.hasAttribute('data-mail') || el.id === 'send-mail') logEvent('email_click', { location: where });
+      else if (el.classList.contains('card')) logEvent('video_open', { video: el.getAttribute('data-title') || '' });
+      else if (/\bme\b/.test(el.rel || '')) logEvent('social_click', { network: el.textContent.trim() });
+    }, true);
+  }
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -776,6 +804,7 @@
       var link = input.value.trim();
       if (!link) { input.classList.add('is-bad'); input.focus(); return; }
       input.classList.remove('is-bad');
+      logEvent('footage_submit');
       window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg()), '_blank', 'noopener');
     });
     input.addEventListener('input', function () { input.classList.remove('is-bad'); });
