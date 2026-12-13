@@ -520,24 +520,27 @@
       if (back || cur < 0) {
         look(i);
         put(drops[i], 0, 0, 0);
-        put(ptr, g.tg.x + g.ox, g.tg.y + g.oy, i === 0 && cur < 0 ? 0 : 1);
+        put(ptr, g.tg.x + g.ox, g.tg.y + g.oy, 0);
         return;
       }
       look(Math.max(0, i - 1));
       put(drops[i], g.home.x, g.home.y, 0, 1);
-      animate(ptr, { x: g.home.x + g.ox, y: g.home.y + g.oy, opacity: 1 }, { duration: 0.6, ease: EASE });
+      /* the pointer always enters from the left edge, grabs the chip, then carries it across to the video */
+      put(ptr, Math.max(-24, g.home.x - 90), g.home.y + g.oy + 6, 0);
+      animate(ptr, { x: g.home.x + g.ox, y: g.home.y + g.oy, opacity: 1 }, { duration: 0.7, ease: EASE });
       var later = function (ms, fn) { setTimeout(function () { if (t === run) fn(); }, ms); };
-      later(450, function () { animate(drops[i], { opacity: 1 }, { duration: 0.2 }); });
-      later(620, function () { pulse(g.home.x + g.ox, g.home.y + g.oy); animate(ptr, { scale: [1, 0.85, 1] }, { duration: 0.25 }); });
-      later(780, function () {
+      later(520, function () { animate(drops[i], { opacity: 1 }, { duration: 0.2 }); });
+      later(700, function () { pulse(g.home.x + g.ox, g.home.y + g.oy); animate(ptr, { scale: [1, 0.85, 1] }, { duration: 0.25 }); });
+      later(860, function () {
         animate(drops[i], { x: g.tg.x, y: g.tg.y, scale: 0.9 }, { duration: 0.8, ease: EASE });
         animate(ptr, { x: g.tg.x + g.ox, y: g.tg.y + g.oy }, { duration: 0.8, ease: EASE });
       });
-      later(1650, function () {
+      later(1740, function () {
         pulse(g.tg.x + g.ox, g.tg.y + g.oy);
         animate(drops[i], { opacity: 0, scale: 0.6 }, { duration: 0.3 });
         look(i);
       });
+      later(2200, function () { animate(ptr, { opacity: 0 }, { duration: 0.35 }); });
     }
     function set(i) {
       if (i === cur) return;
@@ -548,6 +551,24 @@
     }
     cur = 0; steps[0].classList.add('is-on'); look(0);
     var g0 = geo(0); put(ptr, g0.home.x, g0.home.y, 0);
+    /* If the pinned scene cannot fit the screen (short landscape phones, tiny windows),
+       fall back to a normal scrolling layout with every step open. */
+    var pinEl = $('.how__pin', sec), grid = $('.how__grid', sec);
+    function fit() {
+      sec.classList.toggle('how-flow', false);
+      var open = $('.how__step.is-on .how__body', sec), tall = 0;
+      $$('.how__body > div', sec).forEach(function (b) { tall = Math.max(tall, b.scrollHeight); });
+      var need = grid.offsetHeight - (open ? open.offsetHeight : 0) + tall + (parseFloat(getComputedStyle(pinEl).paddingTop) || 0) + 8;
+      if (need > pinEl.clientHeight) sec.classList.toggle('how-flow', true);
+    }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+    window.addEventListener('load', fit); window.addEventListener('resize', fit);
+    var flowIdx = function () {
+      var sb = stage.getBoundingClientRect().bottom, idx = 0;
+      steps.forEach(function (el, k) { if (el.getBoundingClientRect().top < sb + 36) idx = k; });
+      return idx;
+    };
+    window.addEventListener('scroll', function () { if (sec.classList.contains('how-flow')) set(flowIdx()); }, { passive: true });
     var playing = false, intro = false;
     M.scroll(function (v) {
       var on = v > 0.005 && v < 0.995;
@@ -556,7 +577,7 @@
         playing = on;
         if (on) { if (!vid.src) vid.src = vid.getAttribute('data-src'); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else { vid.pause(); }
       }
-      set(clamp(Math.floor((v - 0.03) / 0.19), 0, steps.length - 1));
+      if (!sec.classList.contains('how-flow')) set(clamp(Math.floor((v - 0.03) / 0.19), 0, steps.length - 1));
     }, { target: sec, offset: ['start start', 'end end'] });
   })();
 

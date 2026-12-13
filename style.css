@@ -202,12 +202,21 @@ body{padding-bottom:84px}
   .dock__clip{font-size:0;padding:0}
   .dock__main{margin:0 12px 0 10px}
 }
+/* short screens (phones on their side): slim dock so the page keeps its height */
+@media(max-height:480px) and (min-width:621px){
+  .dock{height:58px}
+  .dock__info span{display:none}
+  .dock__ruler{display:none}
+  .dock__v1{top:8px;height:28px}
+  .dock__a1{top:38px;height:16px}
+  .dock__clip{font-size:0;padding:0}
+}
 
 
 /* ── story: words light up as you scroll ── */
-.story{height:250vh;padding:0;background:var(--paper)}
+.story{height:190vh;padding:0;background:var(--paper)}
 .story__pin{position:sticky;top:0;height:calc(100vh - 78px);height:calc(100svh - 78px);display:flex;align-items:center}
-.story__p{font-family:var(--display);font-size:clamp(32px,5.2vw,78px);line-height:1.04;letter-spacing:-.02em;margin-top:30px;max-width:21em;text-wrap:pretty}
+.story__p{font-family:var(--display);font-size:clamp(38px,7vw,112px);line-height:1;letter-spacing:-.025em;margin-top:clamp(18px,3vw,34px);max-width:14em;text-wrap:balance}
 .story__p b{font-weight:400;font-style:italic}
 .sw{color:rgba(11,11,13,.14);transition:color .35s var(--ease)}
 .sw.on{color:var(--ink)}
@@ -268,6 +277,17 @@ body{padding-bottom:84px}
 .ptr{position:absolute;left:0;top:0;z-index:7;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .ripple{position:absolute;left:0;top:0;z-index:6;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--hot);opacity:0;pointer-events:none}
 .nomotion .stage,.nomotion .ptr{display:none}
+.how-flow{height:auto;padding:clamp(72px,11vw,150px) 0}
+.how-flow .how__pin{position:static;height:auto;padding:0}
+.how-flow .how__body{grid-template-rows:1fr}
+.how-flow .how__body>div{opacity:1;padding-bottom:16px}
+.how-flow .how__step{color:var(--ink)}
+.how-flow .how__who{opacity:1}
+/* flow mode on small screens: the video stage stays pinned under the nav while the steps scroll past it */
+.how-flow .how__left{display:contents}
+.how-flow .how__grid{gap:12px}
+.how-flow .stage{position:sticky;top:70px;z-index:4;background:var(--paper-2);padding:8px 0;margin:0;height:clamp(120px,30vh,230px);box-sizing:content-box}
+.how-flow .stage__phone{height:100%}
 @media(max-width:620px){.stage{margin-top:6px}.ptr{width:20px;height:20px}}
 
 .how__steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
