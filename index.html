@@ -52,32 +52,34 @@
   <!-- ══ NAV ══ -->
   <header class="nav" id="top">
     <a class="nav__logo" href="#top" aria-label="Sajid Ali, back to top">Sajid Ali</a>
-    <span class="nav__tc" id="tc" aria-hidden="true">00:00:00:00</span>
     <nav class="nav__links" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
     </nav>
     <a class="btn btn--hot btn--small" href="#contact">Hire me</a>
-    <div class="nav__bar" aria-hidden="true"><i id="bar"></i></div>
   </header>
 
   <main>
   <!-- ══ HERO ══ -->
   <section class="hero" aria-labelledby="hero-h">
-    <p class="label hero__label"><span class="dot"></span> 00:00 &nbsp;SAJID ALI &middot; VIDEO EDITOR &middot; BANGALORE</p>
+    <p class="label hero__label">
+      <span class="dot"></span><span>00:00</span><span>Sajid Ali</span><i aria-hidden="true">&middot;</i>
+      <span class="role" id="role"><span class="sr-only">Creative Director, Video Editor, Content Creator, Color Grader, Sound Designer</span><span class="role__reel" aria-hidden="true"><span class="role__w">Video Editor</span><span class="role__w">Creative Director</span><span class="role__w">Content Creator</span><span class="role__w">Color Grader</span><span class="role__w">Sound Designer</span><span class="role__w">Video Editor</span></span></span>
+      <i aria-hidden="true">&middot;</i><span>Bangalore</span>
+    </p>
 
-    <h1 id="hero-h" class="hero__h">Reels that<br /><em>stop the scroll.</em></h1>
+    <h1 id="hero-h" class="hero__h" data-split="hero">Reels that<br /><em>stop the scroll.</em></h1>
 
     <div class="phones">
       <div class="phone phone--l" role="img" aria-label="Preview card for a real estate Reel">
-        <span class="phone__screen" style="--h:200"><b>03</b><em>Real estate</em></span>
+        <span class="phone__screen"><img class="phone__img" src="img/thumbs/03.jpg" alt="" width="360" height="640" draggable="false" /><i class="phone__shade"></i><b>03</b><em>Real estate</em></span>
       </div>
       <div class="phone phone--c" role="img" aria-label="Preview card for the Reel that hit 1M views in 4 days">
-        <span class="phone__screen" style="--h:14"><b>01</b><em>1M views in 4 days</em></span>
+        <span class="phone__screen"><img class="phone__img" src="img/thumbs/01.jpg" alt="" width="360" height="640" draggable="false" /><i class="phone__shade"></i><b>01</b><em>1M views in 4 days</em></span>
       </div>
       <div class="phone phone--r" role="img" aria-label="Preview card for a salon hiring ad">
-        <span class="phone__screen" style="--h:280"><b>06</b><em>Salon ad</em></span>
+        <span class="phone__screen"><img class="phone__img" src="img/thumbs/06.jpg" alt="" width="360" height="640" draggable="false" /><i class="phone__shade"></i><b>06</b><em>Salon ad</em></span>
       </div>
     </div>
 
@@ -103,9 +105,9 @@
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <p class="label" data-reveal>00:12 &nbsp;SELECTED WORK</p>
-      <div class="work__head" data-reveal>
-        <h2 id="work-h" class="big">Ten cuts.<br /><em>Tap to watch.</em></h2>
-        <div class="chips" role="group" aria-label="Filter work">
+      <div class="work__head">
+        <h2 id="work-h" class="big" data-split>Ten cuts.<br /><em>Swipe to browse.</em></h2>
+        <div class="chips" data-reveal role="group" aria-label="Filter work">
           <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" data-filter="realestate" aria-pressed="false">Real estate</button>
           <button class="chip" data-filter="creator" aria-pressed="false">Creator</button>
@@ -114,7 +116,6 @@
           <button class="chip" data-filter="fashion" aria-pressed="false">Fashion</button>
         </div>
       </div>
-
       <!--
         Each card opens the player. For now the Drive and Instagram embeds are used (data-embed).
         Later, swap a card's data-embed for the Bunny Stream embed:
@@ -122,68 +123,90 @@
         or a file in this repo:  data-video="videos/01.mp4"
         data-watch is the "open original" link. data-brand is kept for later, show it only once the client says yes.
       -->
+    </div>
+    <div class="track" id="track">
       <ul class="grid" id="grid">
         <li data-cat="creator">
-          <button class="card" style="--h:14" data-embed="https://www.instagram.com/reel/DewUXbzyvSz/embed/" data-watch="https://www.instagram.com/reel/DewUXbzyvSz/" data-title="Creator Reel">
+          <button class="card" data-embed="https://www.instagram.com/reel/DewUXbzyvSz/embed/" data-watch="https://www.instagram.com/reel/DewUXbzyvSz/" data-title="Creator Reel">
+            <img class="card__img" src="img/thumbs/01.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">01</span><span class="card__cat">Creator</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Creator Reel</strong><span>1M views in 4 days, 74.8K likes, 56K shares.</span></span>
           </button>
         </li>
         <li data-cat="creator">
-          <button class="card" style="--h:170" data-embed="https://www.instagram.com/reel/De_4qpsSNVj/embed/" data-watch="https://www.instagram.com/reel/De_4qpsSNVj/" data-title="Dry stats into animated charts">
+          <button class="card" data-embed="https://www.instagram.com/reel/De_4qpsSNVj/embed/" data-watch="https://www.instagram.com/reel/De_4qpsSNVj/" data-title="Dry stats into animated charts">
+            <img class="card__img" src="img/thumbs/02.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">02</span><span class="card__cat">Creator</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Stats into charts</strong><span>Dry numbers turned into animated charts. 1.7K likes, 1.3K shares.</span></span>
           </button>
         </li>
         <li data-cat="realestate">
-          <button class="card" style="--h:205" data-embed="https://drive.google.com/file/d/1Zy9J9hlkO02UPWq2A_uzxgY28zx78X0Y/preview" data-watch="https://drive.google.com/file/d/1Zy9J9hlkO02UPWq2A_uzxgY28zx78X0Y/view" data-title="Real estate hook" data-brand="GS5">
+          <button class="card" data-embed="https://drive.google.com/file/d/1Zy9J9hlkO02UPWq2A_uzxgY28zx78X0Y/preview" data-watch="https://drive.google.com/file/d/1Zy9J9hlkO02UPWq2A_uzxgY28zx78X0Y/view" data-title="Real estate hook" data-brand="GS5">
+            <img class="card__img" src="img/thumbs/03.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">03</span><span class="card__cat">Real estate</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>The scroll-stopping hook</strong><span>A hook that ends in a Book a site visit call to action.</span></span>
           </button>
         </li>
         <li data-cat="realestate">
-          <button class="card" style="--h:230" data-embed="https://drive.google.com/file/d/1ictl706FupvleHPWqhysjy12l0R_QlQ9/preview" data-watch="https://drive.google.com/file/d/1ictl706FupvleHPWqhysjy12l0R_QlQ9/view" data-title="60-second flat tour" data-brand="GS3">
+          <button class="card" data-embed="https://drive.google.com/file/d/1ictl706FupvleHPWqhysjy12l0R_QlQ9/preview" data-watch="https://drive.google.com/file/d/1ictl706FupvleHPWqhysjy12l0R_QlQ9/view" data-title="60-second flat tour" data-brand="GS3">
+            <img class="card__img" src="img/thumbs/04.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">04</span><span class="card__cat">Real estate</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>60-second flat tour</strong><span>Sells the home, feature by feature.</span></span>
           </button>
         </li>
         <li data-cat="ads">
-          <button class="card" style="--h:35" data-embed="https://drive.google.com/file/d/1OvVqVgmYnES0CZFBQSDWA8rBMAiGSzXj/preview" data-watch="https://drive.google.com/file/d/1OvVqVgmYnES0CZFBQSDWA8rBMAiGSzXj/view" data-title="Furniture exporter ad" data-brand="FOX Studio">
+          <button class="card" data-embed="https://drive.google.com/file/d/1OvVqVgmYnES0CZFBQSDWA8rBMAiGSzXj/preview" data-watch="https://drive.google.com/file/d/1OvVqVgmYnES0CZFBQSDWA8rBMAiGSzXj/view" data-title="Furniture exporter ad" data-brand="FOX Studio">
+            <img class="card__img" src="img/thumbs/05.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">05</span><span class="card__cat">Brand ad</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Furniture exporter</strong><span>25 years of trust and 24 countries, shown in 60 seconds.</span></span>
           </button>
         </li>
         <li data-cat="ads">
-          <button class="card" style="--h:300" data-embed="https://drive.google.com/file/d/1O-SMtBBNS6HIimmTHMnQzEgZIrUN1UdA/preview" data-watch="https://drive.google.com/file/d/1O-SMtBBNS6HIimmTHMnQzEgZIrUN1UdA/view" data-title="Salon hiring ad" data-brand="Studio 7">
+          <button class="card" data-embed="https://drive.google.com/file/d/1O-SMtBBNS6HIimmTHMnQzEgZIrUN1UdA/preview" data-watch="https://drive.google.com/file/d/1O-SMtBBNS6HIimmTHMnQzEgZIrUN1UdA/view" data-title="Salon hiring ad" data-brand="Studio 7">
+            <img class="card__img" src="img/thumbs/06.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">06</span><span class="card__cat">Salon ad</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Salon hiring ad</strong><span>Proof, a clear offer and an Apply on WhatsApp end card.</span></span>
           </button>
         </li>
         <li data-cat="ads">
-          <button class="card" style="--h:190" data-embed="https://drive.google.com/file/d/14kgq0CLkeXMtRc0XAC68ACviMvUHzPTC/preview" data-watch="https://drive.google.com/file/d/14kgq0CLkeXMtRc0XAC68ACviMvUHzPTC/view" data-title="Product demo" data-brand="Radiant">
+          <button class="card" data-embed="https://drive.google.com/file/d/14kgq0CLkeXMtRc0XAC68ACviMvUHzPTC/preview" data-watch="https://drive.google.com/file/d/14kgq0CLkeXMtRc0XAC68ACviMvUHzPTC/view" data-title="Product demo" data-brand="Radiant">
+            <img class="card__img" src="img/thumbs/07.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">07</span><span class="card__cat">Product demo</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Splash test demo</strong><span>A splash test that proves the scale is splash-proof.</span></span>
           </button>
         </li>
         <li data-cat="food">
-          <button class="card" style="--h:48" data-embed="https://drive.google.com/file/d/1bfULcX6MPC2ZcRRXCAUH530sv1c-WXgm/preview" data-watch="https://drive.google.com/file/d/1bfULcX6MPC2ZcRRXCAUH530sv1c-WXgm/view" data-title="Restaurant and bar" data-brand="District">
+          <button class="card" data-embed="https://drive.google.com/file/d/1bfULcX6MPC2ZcRRXCAUH530sv1c-WXgm/preview" data-watch="https://drive.google.com/file/d/1bfULcX6MPC2ZcRRXCAUH530sv1c-WXgm/view" data-title="Restaurant and bar" data-brand="District">
+            <img class="card__img" src="img/thumbs/08.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">08</span><span class="card__cat">Food</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Restaurant and bar</strong><span>Food B-roll that makes you hungry, ending on an Oktoberfest card.</span></span>
           </button>
         </li>
         <li data-cat="ads">
-          <button class="card" style="--h:255" data-embed="https://drive.google.com/file/d/1yGZA5Hwbx84KyHA1lhOkWJyCyZDIBQ8M/preview" data-watch="https://drive.google.com/file/d/1yGZA5Hwbx84KyHA1lhOkWJyCyZDIBQ8M/view" data-title="Education ad" data-brand="Shift to Tech">
+          <button class="card" data-embed="https://drive.google.com/file/d/1yGZA5Hwbx84KyHA1lhOkWJyCyZDIBQ8M/preview" data-watch="https://drive.google.com/file/d/1yGZA5Hwbx84KyHA1lhOkWJyCyZDIBQ8M/view" data-title="Education ad" data-brand="Shift to Tech">
+            <img class="card__img" src="img/thumbs/09.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">09</span><span class="card__cat">Education ad</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>ChatGPT hook</strong><span>A hook that leads to a free AI career consultation.</span></span>
           </button>
         </li>
         <li data-cat="fashion">
-          <button class="card" style="--h:330" data-embed="https://drive.google.com/file/d/1sxLMav6uMnSgCYMePm0dVxfiVnswj4Qw/preview" data-watch="https://drive.google.com/file/d/1sxLMav6uMnSgCYMePm0dVxfiVnswj4Qw/view" data-title="Fashion ad" data-brand="Raasha Apparel">
+          <button class="card" data-embed="https://drive.google.com/file/d/1sxLMav6uMnSgCYMePm0dVxfiVnswj4Qw/preview" data-watch="https://drive.google.com/file/d/1sxLMav6uMnSgCYMePm0dVxfiVnswj4Qw/view" data-title="Fashion ad" data-brand="Raasha Apparel">
+            <img class="card__img" src="img/thumbs/10.jpg" alt="" width="360" height="640" loading="lazy" draggable="false" /><i class="card__shade"></i>
             <span class="card__num">10</span><span class="card__cat">Fashion</span><span class="card__play" aria-hidden="true"></span>
             <span class="card__txt"><strong>Fashion top</strong><span>Shows the fit, fabric and details so the top sells itself.</span></span>
           </button>
         </li>
       </ul>
+    </div>
+    <div class="wrap">
+      <div class="work__ctl" data-reveal>
+        <div class="work__bar" aria-hidden="true"><i id="track-prog"></i></div>
+        <span class="work__hint">Drag or scroll sideways</span>
+        <div class="work__btns">
+          <button class="arrow" type="button" id="prev" aria-label="Previous videos">&larr;</button>
+          <button class="arrow" type="button" id="next" aria-label="Next videos">&rarr;</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -191,7 +214,7 @@
   <section class="proof" id="proof" aria-labelledby="proof-h">
     <div class="wrap">
       <p class="label" data-reveal>00:25 &nbsp;THE RECEIPTS</p>
-      <h2 id="proof-h" class="big" data-reveal>Numbers from<br /><em>real</em> Reels.</h2>
+      <h2 id="proof-h" class="big" data-split>Numbers from<br /><em>real</em> Reels.</h2>
       <div class="stats">
         <div class="stat" data-reveal>
           <span class="stat__n"><span data-count data-to="1" data-dec="0">1</span>M</span>
@@ -216,7 +239,7 @@
   <section class="services" id="services" aria-labelledby="serv-h">
     <div class="wrap">
       <p class="label" data-reveal>00:34 &nbsp;WHAT I MAKE</p>
-      <h2 id="serv-h" class="big" data-reveal>Raw footage in.<br /><em>Reels people finish.</em></h2>
+      <h2 id="serv-h" class="big" data-split>Raw footage in.<br /><em>Reels people finish.</em></h2>
       <ol class="serv">
         <li data-reveal><span class="serv__n">01</span><div><h3>Reels and short-form</h3><p>Hook in the first second, tight cuts, captions people can read, sound that lands.</p></div></li>
         <li data-reveal><span class="serv__n">02</span><div><h3>Ads that sell</h3><p>Product demos, hiring ads, brand stories and offers with a clear call to action.</p></div></li>
@@ -231,7 +254,7 @@
   <section class="process" id="process" aria-labelledby="proc-h">
     <div class="wrap">
       <p class="label" data-reveal>00:42 &nbsp;HOW IT WORKS</p>
-      <h2 id="proc-h" class="big" data-reveal>Three steps.<br /><em>No confusion.</em></h2>
+      <h2 id="proc-h" class="big" data-split>Three steps.<br /><em>No confusion.</em></h2>
       <ol class="steps">
         <li data-reveal><span class="steps__n">1</span><h3>Send footage and a brief</h3><p>Share the raw clips and what the video should do: sell, hire, explain, grow.</p></li>
         <li data-reveal><span class="steps__n">2</span><h3>I cut the first version</h3><p>Hook, pacing, captions, colour and sound, all done in one pass.</p></li>
@@ -246,7 +269,7 @@
     <div class="wrap">
       <div class="starter__card" data-reveal>
         <p class="label">00:50 &nbsp;START SMALL</p>
-        <h2 id="start-h" class="big">Not sure <em>where to start?</em></h2>
+        <h2 id="start-h" class="big" data-split>Not sure <em>where to start?</em></h2>
         <p class="starter__p">Send me your raw footage and I'll edit <strong>4 Reels</strong> as a small starter project. You see how I work before you commit to anything bigger.</p>
         <div class="hero__cta">
           <a class="btn btn--hot" href="#" data-wa data-wa-text="Hi Sajid, I want the 4-Reel starter project. Here is my raw footage:">Start with 4 Reels</a>
@@ -259,13 +282,14 @@
   <!-- ══ ABOUT ══ -->
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <div class="about__pic" role="img" aria-label="Portrait of Sajid Ali, to be added" data-reveal>
-        <!-- TODO (Sajid): replace with a real portrait: <img src="img/sajid.webp" alt="Sajid Ali, video editor in Bangalore" width="800" height="1000"> -->
+      <div class="about__pic" role="img"  data-reveal>
+        <!-- Portrait: save the photo as img/sajid.jpg. If the file is missing the SA placeholder shows. -->
+        <img src="img/sajid.jpg" alt="Sajid Ali, video editor in Bangalore" width="900" height="1200" loading="lazy" onerror="this.remove()" />
         <span>SA</span>
       </div>
       <div class="about__txt">
         <p class="label" data-reveal>00:55 &nbsp;ABOUT</p>
-        <h2 id="about-h" class="big" data-reveal>I'm <em>Sajid.</em></h2>
+        <h2 id="about-h" class="big" data-split>I'm <em>Sajid.</em></h2>
         <p class="about__bio" data-reveal>A Bangalore video editor who makes short Reels and ads for brands and creators. One Reel I edited hit 1M views in 4 days and 56K shares. I've cut for real estate, salon, product, food and education brands.</p>
         <dl class="about__facts" data-reveal>
           <div><dt>Based in</dt><dd>Bangalore, India</dd></div>
@@ -280,7 +304,7 @@
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <p class="label" data-reveal>01:00 &nbsp;CONTACT</p>
-      <h2 id="contact-h" class="huge" data-reveal>Got raw footage?<br /><em>Let's cut it.</em></h2>
+      <h2 id="contact-h" class="huge" data-split>Got raw footage?<br /><em>Let's cut it.</em></h2>
       <div class="contact__row" data-reveal>
         <a class="btn btn--hot btn--big" href="#" data-cal hidden target="_blank" rel="noopener">Book a free call</a>
         <a class="btn btn--hot btn--big" href="#" data-wa target="_blank" rel="noopener">WhatsApp me</a>
@@ -306,6 +330,18 @@
     <p>&copy; <span id="yr">2026</span> Sajid Ali &middot; Bangalore</p>
     <p class="foot__end">That's a wrap.</p>
   </footer>
+
+
+  <!-- ══ SITE TIMELINE: the whole page as a Premiere sequence. Built in script.js ══ -->
+  <div class="dock" id="dock" aria-hidden="true">
+    <div class="dock__info"><span>SEQ 01</span><b id="dock-tc">00:00:00:00</b></div>
+    <div class="dock__main" id="dock-main">
+      <div class="dock__ruler" id="dock-ruler"></div>
+      <div class="dock__v1" id="dock-clips"></div>
+      <div class="dock__a1" id="dock-wave"></div>
+      <div class="dock__ph" id="dock-ph"><i></i></div>
+    </div>
+  </div>
 
   <!-- ══ VIDEO PLAYER ══ -->
   <dialog class="player" id="player" aria-label="Video player">
