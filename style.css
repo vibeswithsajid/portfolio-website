@@ -240,6 +240,21 @@ body{padding-bottom:84px}
 .layer.is-on{background:rgba(43,70,255,.82);border-color:var(--hot);box-shadow:0 0 40px rgba(43,70,255,.6);transform:translateZ(calc(var(--z) + 26px))}
 .layer.is-on span{color:#fff}
 
+/* the stack flattens into a normal Instagram Reel on the last step */
+.final{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#000;opacity:0;transform:translateZ(0) scale(.86);transition:opacity .7s var(--ease) .15s,transform .9s var(--ease) .15s;color:#fff;box-shadow:0 30px 50px -20px rgba(11,11,13,.5)}
+.final__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final__shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 25%,transparent 55%,rgba(0,0,0,.65))}
+.final__top{position:absolute;left:10px;top:9px;font-weight:500;font-size:clamp(11px,1.2vw,15px);letter-spacing:-.01em}
+.final__side{position:absolute;right:8px;bottom:14%;display:flex;flex-direction:column;gap:clamp(8px,1.4vw,16px)}
+.final__side svg{width:clamp(14px,1.7vw,22px);height:clamp(14px,1.7vw,22px);fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.final__cap{position:absolute;left:10px;right:34px;bottom:9px;font-size:clamp(8.5px,.9vw,11px);line-height:1.3;display:flex;flex-direction:column;gap:1px;color:rgba(255,255,255,.9)}
+.final__cap b{font-weight:500;color:#fff;font-size:clamp(9px,1vw,12px)}
+.stack__in.is-final{transform:translate(-50%,-50%) rotateX(0deg) rotateZ(0deg) scale(1.12);transition:transform 1.1s var(--ease)}
+.stack__in.is-final .layer{opacity:0;transform:translateZ(0) scale(.94);box-shadow:none}
+.stack__in.is-final .final{opacity:1;transform:translateZ(0) scale(1)}
+.layer{transition:transform .8s var(--ease),background .6s,border-color .6s,box-shadow .6s,opacity .6s}
+.nomotion .final{display:none}
+
 .how__steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .how__step{border-bottom:1px solid var(--line);color:rgba(11,11,13,.32);transition:color .5s}
 .how__head{display:flex;align-items:baseline;gap:14px;padding:clamp(6px,1.1vh,12px) 0}
@@ -311,9 +326,12 @@ body{padding-bottom:84px}
 .tool__spin{display:block;width:clamp(92px,9vw,128px);aspect-ratio:1;transform-style:preserve-3d;animation:sway 6.5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -1.3s)}
 .tool:nth-child(2) .tool__spin{--i:1}.tool:nth-child(3) .tool__spin{--i:2}.tool:nth-child(4) .tool__spin{--i:3}.tool:nth-child(5) .tool__spin{--i:4}
 @keyframes sway{from{transform:rotateX(14deg) rotateY(-26deg)}to{transform:rotateX(-6deg) rotateY(24deg)}}
-.tool__face,.tool__edge{position:absolute;inset:0;border-radius:24%}
-.tool__face{display:grid;place-items:center;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 1px 0 rgba(255,255,255,.35) inset;transform:translateZ(9px);overflow:hidden}
-.tool__face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34),transparent 38%,transparent 70%,rgba(255,255,255,.1));pointer-events:none}
+.tool__face,.tool__edge{position:absolute;inset:0;border-radius:22%}
+.tool__face{display:grid;place-items:center;transform:translateZ(9px);overflow:hidden}
+.tool__face img{width:100%;height:100%;object-fit:contain;display:block}
+.tool__face--canva{background:linear-gradient(135deg,#00c4cc,#7d2ae8)}
+.tool__face--canva img{width:78%;height:78%}
+.tool__face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%,transparent 70%,rgba(255,255,255,.08));pointer-events:none}
 .tool__edge{background:var(--edge)}
 .tool__mono{font-family:var(--display);font-weight:400;font-size:clamp(44px,4.6vw,66px);line-height:1;letter-spacing:-.03em;transform:translateY(-2px)}
 .tool__mono--serif{font-style:italic;font-size:clamp(58px,6vw,86px)}

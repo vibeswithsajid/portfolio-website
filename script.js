@@ -463,7 +463,7 @@
   (function how() {
     var sec = $('#process'); if (!sec || !canAnimate) return;
     var steps = $$('.how__step', sec), layers = $$('.layer', sec), stack = $('#stack'), cur = -1;
-    var wave = $('.viz--wave', sec), r = seededRand(11);
+    var wave = $('.viz--wave', sec), r = seededRand(11), fv = $('.final__vid', sec);
     if (wave) {
       var html = '';
       for (var i = 0; i < 48; i++) html += '<i style="--h:' + Math.round(14 + r() * 50) + 'px;--d:' + (i * 0.04).toFixed(2) + 's"></i>';
@@ -473,11 +473,16 @@
       if (i === cur) return; cur = i;
       steps.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
       layers.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-done', k < i); });
+      var last = i === steps.length - 1;
+      if (stack) stack.classList.toggle('is-final', last);
+      if (fv) {
+        if (last) { if (!fv.src) fv.src = fv.getAttribute('data-src'); var pr = fv.play(); if (pr && pr.catch) pr.catch(function () {}); } else { fv.pause(); }
+      }
     }
     set(0);
     M.scroll(function (v) {
       set(clamp(Math.floor((v - 0.03) / 0.19), 0, steps.length - 1));
-      if (stack) stack.style.setProperty('--rz', (-38 + v * 70).toFixed(1) + 'deg');
+      if (stack && cur < steps.length - 1) stack.style.setProperty('--rz', (-38 + v * 70).toFixed(1) + 'deg');
     }, { target: sec, offset: ['start start', 'end end'] });
   })();
 
