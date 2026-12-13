@@ -22,7 +22,7 @@
   --gut:clamp(20px,4.5vw,64px);
   --max:1280px;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --hs:clamp(52px,10.6vw,166px);   /* hero headline size */
+  --hs:clamp(40px,10vw,144px);   /* hero headline size: two long lines, "Reels that stop the scroll, / delivered in 36 hours." */
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -91,7 +91,7 @@ html.lenis,html.lenis body{height:auto}
 .hero{padding:calc(92px + 3vw) var(--gut) 0;max-width:var(--max);margin:0 auto;position:relative}
 .hero__h{translate:0 var(--py,0px);font-size:var(--hs);margin-top:clamp(20px,3.4vw,40px);position:relative;z-index:1;text-align:left;text-wrap:nowrap}
 @media(max-width:520px){.hero__h{text-wrap:balance}}
-.phones{translate:0 var(--py,0px);position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);margin-top:calc(var(--hs) * -.3)}
+.phones{translate:0 var(--py,0px);position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);margin-top:calc(var(--hs) * -.1)}
 .phone{width:clamp(96px,21vw,262px);aspect-ratio:9/16;border-radius:clamp(16px,2.4vw,34px);background:#050506;padding:clamp(4px,.6vw,8px);box-shadow:0 40px 70px -28px rgba(11,11,13,.6),0 0 0 1px rgba(255,255,255,.08) inset;transform-origin:bottom center}
 .phone--c{width:clamp(120px,26vw,326px);z-index:2}
 .phones{--mx:0;--my:0}
@@ -487,6 +487,8 @@ body{padding-bottom:84px}
 
 .foot{background:var(--ink);color:var(--mute-d);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:24px var(--gut);border-top:1px solid var(--line-d);font-size:12px;font-family:var(--mono);letter-spacing:.04em}
 .foot p{margin:0}
+.foot__cta{margin-left:10px;color:var(--hot-d);text-decoration:none;border-bottom:1px solid currentColor}
+.foot__cta:hover{color:var(--paper)}
 
 /* player */
 .player{border:0;padding:0;background:transparent;color:#fff;width:min(94vw,520px);max-height:94vh;overflow:visible}
