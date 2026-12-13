@@ -12,7 +12,7 @@
     whatsapp: '919739831974',          // country code + number, no + or spaces
     whatsappText: 'Hi Sajid, I saw your site and want Reels edited for my brand.',
     calUrl: 'https://cal.com/sajid-ali/15min',  // paste your Cal.com link here, e.g. https://cal.com/yourname/intro. Empty = booking buttons stay hidden.
-    ga4: ''                                     // Google Analytics 4 Measurement ID, e.g. 'G-AB12CD34EF'. Empty = no analytics.
+    ga4: 'G-D3XHE0Z97M'                                   // Google Analytics 4 Measurement ID, e.g. 'G-AB12CD34EF'. Empty = no analytics.
   };
 
   /* ── analytics (Google Analytics 4) ──
