@@ -17,7 +17,13 @@
   <meta property="og:image" content="https://thisissajid.in/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sajid Ali, Reels that stop the scroll, delivered in 36 hours" />
+  <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sajid Ali | Reels that stop the scroll, delivered in 36 hours" />
+  <meta name="twitter:description" content="Creative director and video editor in Bangalore. 1M views in 4 days on a Reel made for creator Suma Davan. Send me your raw footage." />
+  <meta name="twitter:image" content="https://thisissajid.in/og.png" />
+  <meta name="author" content="Sajid Ali" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -34,17 +40,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sajid Ali",
-    "jobTitle": "Creative Director and Video Editor",
-    "url": "https://thisissajid.in/",
-    "email": "workwithsajid24@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN" },
-    "knowsAbout": ["Reels editing", "Video ads", "Personal branding", "Explainer videos", "Color grading", "Sound design", "Motion graphics"],
-    "sameAs": [
-      "https://www.instagram.com/thisis.sajid03",
-      "https://www.youtube.com/@thisis.sajid03",
-      "https://www.linkedin.com/in/sajid-ali-423174287"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://thisissajid.in/#sajid",
+        "name": "Sajid Ali",
+        "jobTitle": "Creative Director and Video Editor",
+        "url": "https://thisissajid.in/",
+        "image": "https://thisissajid.in/img/sajid.jpg",
+        "email": "workwithsajid24@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN" },
+        "knowsLanguage": ["English", "Hindi", "Telugu", "Kannada"],
+        "knowsAbout": ["Reels editing", "Short-form video", "Video ads", "Real estate videos", "Personal branding", "Explainer videos", "Motion graphics", "Color grading", "Sound design"],
+        "sameAs": [
+          "https://www.instagram.com/thisis.sajid03",
+          "https://www.youtube.com/@thisis.sajid03",
+          "https://www.linkedin.com/in/sajid-ali-423174287",
+          "https://corrra.com/@thisis.sajid"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://thisissajid.in/#service",
+        "name": "Sajid Ali, Video Editing",
+        "description": "Reels, short-form video and ad editing in Bangalore. First draft delivered in 36 hours.",
+        "url": "https://thisissajid.in/",
+        "image": "https://thisissajid.in/og.png",
+        "email": "workwithsajid24@gmail.com",
+        "founder": { "@id": "https://thisissajid.in/#sajid" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN" },
+        "areaServed": [{ "@type": "City", "name": "Bangalore" }, { "@type": "Country", "name": "India" }],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Video editing services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reels and short-form video editing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Video ads" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Real estate videos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Animated charts and motion graphics" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personal branding videos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Explainer videos" } }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://thisissajid.in/#website",
+        "url": "https://thisissajid.in/",
+        "name": "Sajid Ali",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://thisissajid.in/#sajid" }
+      }
     ]
   }
   </script>
@@ -427,11 +473,11 @@
       <div class="wrap tools" data-reveal>
       <p class="label">TOOLKIT</p>
       <ul class="tools__row" aria-label="Tools I use: Premiere Pro, DaVinci Resolve, After Effects, ChatGPT, Canva">
-        <li class="tool" style="--edge:#0a0a45"><span class="tool__spin"><span class="tool__face"><img src="img/tools/premiere.svg" alt="" width="128" height="125" /></span></span><span class="tool__name">Premiere Pro</span></li>
-        <li class="tool" style="--edge:#1b1b22"><span class="tool__spin"><span class="tool__face"><img src="img/tools/resolve.svg" alt="" width="128" height="128" /></span></span><span class="tool__name">DaVinci Resolve</span></li>
-        <li class="tool" style="--edge:#0a0a45"><span class="tool__spin"><span class="tool__face"><img src="img/tools/aftereffects.svg" alt="" width="128" height="125" /></span></span><span class="tool__name">After Effects</span></li>
-        <li class="tool" style="--edge:#0b0b0b"><span class="tool__spin"><span class="tool__face"><img src="img/tools/chatgpt.svg" alt="" width="128" height="128" /></span></span><span class="tool__name">ChatGPT</span></li>
-        <li class="tool" style="--edge:#5a1fb8"><span class="tool__spin"><span class="tool__face tool__face--canva"><img src="img/tools/canva.svg" alt="" width="128" height="128" /></span></span><span class="tool__name">Canva</span></li>
+        <li class="tool" style="--edge:#0a0a45"><span class="tool__spin"><span class="tool__face"><img src="img/tools/premiere.svg" alt="" width="128" height="125" loading="lazy" decoding="async" /></span></span><span class="tool__name">Premiere Pro</span></li>
+        <li class="tool" style="--edge:#1b1b22"><span class="tool__spin"><span class="tool__face"><img src="img/tools/resolve.svg" alt="" width="128" height="128" loading="lazy" decoding="async" /></span></span><span class="tool__name">DaVinci Resolve</span></li>
+        <li class="tool" style="--edge:#0a0a45"><span class="tool__spin"><span class="tool__face"><img src="img/tools/aftereffects.svg" alt="" width="128" height="125" loading="lazy" decoding="async" /></span></span><span class="tool__name">After Effects</span></li>
+        <li class="tool" style="--edge:#0b0b0b"><span class="tool__spin"><span class="tool__face"><img src="img/tools/chatgpt.svg" alt="" width="128" height="128" loading="lazy" decoding="async" /></span></span><span class="tool__name">ChatGPT</span></li>
+        <li class="tool" style="--edge:#5a1fb8"><span class="tool__spin"><span class="tool__face tool__face--canva"><img src="img/tools/canva.svg" alt="" width="128" height="128" loading="lazy" decoding="async" /></span></span><span class="tool__name">Canva</span></li>
       </ul>
     </div>
   </section>
@@ -493,7 +539,6 @@
   <script defer src="vendor/motion.min.js"></script>
   <script defer src="script.js"></script>
 
-  <!-- Analytics: when Sajid creates a free Cloudflare Web Analytics site, paste its snippet here.
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN"}'></script> -->
+  <!-- Analytics: Google Analytics 4 loads from script.js once CONFIG.ga4 has a Measurement ID (G-XXXXXXXXXX). -->
 </body>
 </html>
