@@ -462,7 +462,7 @@
      ============================================================ */
   (function how() {
     var sec = $('#process'); if (!sec || !canAnimate) return;
-    var panels = $$('.how__panel', sec), list = $$('#how-list li'), barEl = $('#how-bar'), cur = -1;
+    var steps = $$('.how__step', sec), layers = $$('.layer', sec), stack = $('#stack'), cur = -1;
     var wave = $('.viz--wave', sec), r = seededRand(11);
     if (wave) {
       var html = '';
@@ -471,14 +471,38 @@
     }
     function set(i) {
       if (i === cur) return; cur = i;
-      panels.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
-      list.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      steps.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      layers.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-done', k < i); });
     }
     set(0);
     M.scroll(function (v) {
-      barEl.style.transform = 'scaleX(' + clamp((v - 0.05) / 0.9, 0, 1) + ')';
-      set(clamp(Math.floor((v - 0.03) / 0.19), 0, panels.length - 1));
+      set(clamp(Math.floor((v - 0.03) / 0.19), 0, steps.length - 1));
+      if (stack) stack.style.setProperty('--rz', (-38 + v * 70).toFixed(1) + 'deg');
     }, { target: sec, offset: ['start start', 'end end'] });
+  })();
+
+  /* ============================================================
+     3D TOOL TILES: real thickness, tilt with the pointer
+     ============================================================ */
+  (function tools() {
+    $$('.tool__spin').forEach(function (spin) {
+      var face = $('.tool__face', spin);
+      for (var i = 1; i <= 8; i++) {
+        var e = document.createElement('span');
+        e.className = 'tool__edge';
+        e.style.transform = 'translateZ(' + (9 - i * 2.2) + 'px)';
+        spin.insertBefore(e, face);
+      }
+      if (!finePointer) return;
+      var tile = spin.parentElement;
+      tile.addEventListener('pointermove', function (ev) {
+        var rc = tile.getBoundingClientRect();
+        var x = (ev.clientX - rc.left) / rc.width - 0.5, y = (ev.clientY - rc.top) / rc.height - 0.5;
+        spin.style.animation = 'none';
+        spin.style.transform = 'rotateX(' + (-y * 50).toFixed(1) + 'deg) rotateY(' + (x * 70).toFixed(1) + 'deg)';
+      });
+      tile.addEventListener('pointerleave', function () { spin.style.animation = ''; spin.style.transform = ''; });
+    });
   })();
 
   /* ============================================================
