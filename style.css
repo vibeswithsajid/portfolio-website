@@ -91,7 +91,7 @@ html.lenis,html.lenis body{height:auto}
 .hero{padding:calc(92px + 3vw) var(--gut) 0;max-width:var(--max);margin:0 auto;position:relative}
 .hero__h{translate:0 var(--py,0px);font-size:var(--hs);margin-top:clamp(20px,3.4vw,40px);position:relative;z-index:1;text-align:left;text-wrap:nowrap}
 @media(max-width:520px){.hero__h{text-wrap:balance}}
-.phones{translate:0 var(--py,0px);position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);margin-top:calc(var(--hs) * -.1)}
+.phones{translate:0 var(--py,0px);position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);margin-top:0;margin-bottom:clamp(36px,4.5vw,64px)}
 .phone{width:clamp(96px,21vw,262px);aspect-ratio:9/16;border-radius:clamp(16px,2.4vw,34px);background:#050506;padding:clamp(4px,.6vw,8px);box-shadow:0 40px 70px -28px rgba(11,11,13,.6),0 0 0 1px rgba(255,255,255,.08) inset;transform-origin:bottom center}
 .phone--c{width:clamp(120px,26vw,326px);z-index:2}
 .phones{--mx:0;--my:0}
@@ -111,7 +111,9 @@ html.lenis,html.lenis body{height:auto}
 .phone__screen b{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(30px,6vw,84px);line-height:.9}
 .phone__screen em{font-style:normal;font-family:var(--mono);font-size:clamp(7.5px,1vw,12px);letter-spacing:.08em;text-transform:uppercase;line-height:1.35;opacity:.85}
 
-.hero__foot{display:flex;flex-direction:column;gap:24px;padding:clamp(32px,4.5vw,56px) 0 clamp(40px,5.5vw,72px);border-bottom:1px solid var(--line)}
+.hero__foot{display:flex;flex-direction:column;gap:20px;padding:clamp(20px,2.6vw,32px) 0 clamp(28px,3.4vw,44px)}
+.hero__more{align-self:center;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(11,11,13,.3);text-underline-offset:5px;padding:0 6px;transition:text-decoration-color .2s}
+.hero__more:hover{text-decoration-color:var(--hot)}
 .hero__sub{font-size:clamp(17px,1.9vw,20px);max-width:42ch;color:#33333a}
 .hero__sub strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.38em 0 rgba(43,70,255,.18)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}

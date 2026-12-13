@@ -173,9 +173,9 @@
     var heroLabel = $('.hero__label'), heroH = $('.hero__h'), phones = $$('.phone'), heroFoot = $('.hero__foot');
     var hw = splitWords(heroH);
     animate(heroLabel, { opacity: [0, 1], y: [10, 0] }, { duration: 0.7, ease: EASE });
-    animate(hw, { y: ['115%', '0%'] }, { duration: 1.1, delay: stagger(0.09, { startDelay: 0.15 }), ease: EASE });
+    animate(hw, { y: ['115%', '0%'] }, { duration: 0.85, delay: stagger(0.05, { startDelay: 0.05 }), ease: EASE });
     animate(phones, { opacity: [0, 1], y: [140, 0] }, { duration: 1.3, delay: stagger(0.13, { startDelay: 0.1 }), ease: EASE });
-    animate(heroFoot, { opacity: [0, 1], y: [24, 0] }, { duration: 0.9, delay: 0.9, ease: EASE });
+    animate(heroFoot, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, delay: 0.35, ease: EASE });
     roleRotator();
     ticker();
 
