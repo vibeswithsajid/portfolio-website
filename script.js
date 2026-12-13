@@ -231,6 +231,27 @@
       animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.9, delay: el.__delay || 0, ease: EASE });
     }, { amount: 0.12, margin: '0px 0px -6% 0px' });
 
+
+    /* ── stats: border lines draw, numbers rise out of a mask, graph bars grow ── */
+    $$('.stat').forEach(function (st, i) {
+      var line = document.createElement('span');
+      line.className = 'stat__line'; line.setAttribute('aria-hidden', 'true');
+      st.appendChild(line);
+      line.style.transform = 'scaleX(0)';
+      var n = $('.stat__n', st);
+      if (n) n.firstElementChild && (n.firstElementChild.style.display = 'inline-block');
+      inView(st, function () {
+        animate(line, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 1.1, delay: i * 0.1, ease: EASE });
+        if (n) animate(n.children[0], { y: ['105%', '0%'] }, { duration: 1.0, delay: 0.1 + i * 0.1, ease: EASE });
+      }, { amount: 0.5 });
+    });
+    var chartEl = $('#chart');
+    if (chartEl) {
+      inView(chartEl, function () {
+        animate($$('.bars__t i', chartEl), { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 1.3, delay: stagger(0.18, { startDelay: 0.3 }), ease: EASE });
+      }, { amount: 0.4 });
+    }
+
     /* ── count-up numbers (final value is already in the HTML) ── */
     $$('[data-count]').forEach(function (el) {
       var to = parseFloat(el.getAttribute('data-to')), dec = parseInt(el.getAttribute('data-dec') || '0', 10);

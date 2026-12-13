@@ -350,6 +350,29 @@ body{padding-bottom:84px}
 .stat__s{color:var(--mute);font-size:14.5px}
 .stat__s a{color:var(--ink)}
 
+
+/* stats: line draws, numbers rise, and a graph of the same Reel */
+.stat{position:relative}
+.stat__n{display:block;overflow:hidden;padding-bottom:.06em}
+.chart{margin-top:clamp(40px,5vw,72px);background:var(--ink);color:var(--paper);border-radius:22px;padding:clamp(24px,3.4vw,48px);display:grid;gap:clamp(24px,3vw,40px)}
+@media(min-width:900px){.chart{grid-template-columns:5fr 7fr;align-items:center}}
+.chart .label{color:var(--mute-d)}
+.chart__big{font-family:var(--display);font-size:clamp(38px,5.2vw,78px);line-height:.98;letter-spacing:-.025em;margin-top:18px}
+.chart__big em{color:var(--hot-d)}
+.chart__big b{font-weight:400;font-style:italic}
+.bars{display:grid;gap:clamp(16px,2vw,24px)}
+.bars li{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px}
+.bars__l{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute-d)}
+.bars__t{height:22px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.bars__t i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:6px;background:var(--hot-d);transform-origin:left;box-shadow:0 0 24px rgba(147,162,255,.5)}
+.bars li:nth-child(n+2) .bars__t i{background:var(--paper);box-shadow:none}
+.bars__v{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1;white-space:nowrap;text-align:right}
+.bars__v small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute-d);margin-top:4px}
+@media(max-width:520px){.bars li{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t"}.bars__l{grid-area:l}.bars__v{grid-area:v}.bars__t{grid-area:t}}
+.js:not(.nomotion) .bars__t i{transform:scaleX(0)}
+.js:not(.nomotion) .stat{border-bottom-color:transparent}
+.stat__line{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left}
+
 /* services */
 .services{background:var(--paper-2)}
 .serv{margin-top:clamp(40px,5.5vw,72px);border-top:1px solid var(--line)}
