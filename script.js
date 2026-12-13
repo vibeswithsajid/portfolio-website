@@ -633,6 +633,115 @@
   })();
 
   /* ============================================================
+     3D PHONE: Three.js, loaded only when the section is near.
+     Spins with the scroll, tilts with the pointer, plays nothing heavy.
+     Falls back to a still phone (no WebGL, reduced motion, data saver).
+     ============================================================ */
+  (function phone3d() {
+    var box = $('#p3d'); if (!box || !canAnimate) return;
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (saver || !('IntersectionObserver' in window)) return;
+    var started = false;
+    var boot = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting || started) return;
+      started = true; boot.disconnect();
+      import('./vendor/three.module.min.js').then(function (T) { try { build(T); } catch (e) {} }, function () {});
+    }, { rootMargin: '800px 0px' });
+    boot.observe(box);
+
+    function build(T) {
+      var holder = $('.p3d__stage', box);
+      var renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = T.SRGBColorSpace;
+      renderer.domElement.className = 'p3d__cv';
+      holder.appendChild(renderer.domElement);
+      var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50);
+
+      scene.add(new T.AmbientLight(0xffffff, 1.1));
+      var key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 4, 5); scene.add(key);
+      var rim = new T.DirectionalLight(0x6f84ff, 3); rim.position.set(4, 1, -3); scene.add(rim);
+      var fill = new T.DirectionalLight(0xffffff, 0.7); fill.position.set(3, -2, 4); scene.add(fill);
+
+      function rr(w, h, r) {
+        var s = new T.Shape(), x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+      var W = 1.12, H = 2.3, D = 0.16, phone = new T.Group();
+      var bodyGeo = new T.ExtrudeGeometry(rr(W, H, 0.2), { depth: D, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4, curveSegments: 16 });
+      bodyGeo.translate(0, 0, -D / 2);
+      phone.add(new T.Mesh(bodyGeo, new T.MeshStandardMaterial({ color: 0x1a1a20, metalness: 0.7, roughness: 0.34 })));
+
+      var sw = W - 0.1, sh = H - 0.1, sg = new T.ShapeGeometry(rr(sw, sh, 0.16), 16);
+      var pos = sg.attributes.position, uv = sg.attributes.uv;
+      for (var i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + sw / 2) / sw, (pos.getY(i) + sh / 2) / sh);
+      var tex = new T.TextureLoader().load('img/thumbs/01.jpg', function () { frame(); box.classList.add('is-3d'); });
+      tex.colorSpace = T.SRGBColorSpace;
+      var cover = (sw / sh) / (9 / 16);           /* crop the 9:16 still to the screen */
+      tex.repeat.set(cover, 1); tex.offset.set((1 - cover) / 2, 0);
+      var screen = new T.Mesh(sg, new T.MeshBasicMaterial({ map: tex }));
+      screen.position.z = D / 2 + 0.034; phone.add(screen);
+      var island = new T.Mesh(new T.ShapeGeometry(rr(0.3, 0.08, 0.04), 12), new T.MeshBasicMaterial({ color: 0x000000 }));
+      island.position.set(0, sh / 2 - 0.1, D / 2 + 0.036); phone.add(island);
+
+      /* back: camera plate and two lenses so the turn looks real */
+      var plate = new T.Mesh(new T.ExtrudeGeometry(rr(0.5, 0.5, 0.11), { depth: 0.025, bevelEnabled: false }), new T.MeshStandardMaterial({ color: 0x2a2a33, metalness: 0.6, roughness: 0.4 }));
+      plate.rotation.y = Math.PI; plate.position.set(0.26, H / 2 - 0.36, -(D / 2 + 0.03)); phone.add(plate);
+      [[0.13, 0.09], [0.13, -0.11]].forEach(function (p) {
+        var lens = new T.Mesh(new T.CylinderGeometry(0.095, 0.095, 0.04, 28), new T.MeshStandardMaterial({ color: 0x050507, metalness: 0.9, roughness: 0.15 }));
+        lens.rotation.x = Math.PI / 2; lens.position.set(0.26 + p[0] - 0.13, H / 2 - 0.36 + p[1], -(D / 2 + 0.065)); phone.add(lens);
+      });
+      scene.add(phone);
+
+      /* soft ground shadow */
+      var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+      var g = sc.getContext('2d'), gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, 'rgba(11,11,13,.55)'); gr.addColorStop(1, 'rgba(11,11,13,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      var shadow = new T.Mesh(new T.PlaneGeometry(2.6, 2.6), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+      shadow.rotation.x = -Math.PI / 2; shadow.position.y = -H / 2 - 0.35; scene.add(shadow);
+
+      function size() {
+        var w = holder.clientWidth || 1, h = holder.clientHeight || 1, a = w / h;
+        renderer.setSize(w, h, false); cam.aspect = a;
+        var dist = Math.max(5.7, 3.4 / a);        /* the phone always fits, even on a narrow screen */
+        cam.position.set(0, 0.05, dist); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+      }
+      size();
+      if (window.ResizeObserver) new ResizeObserver(function () { size(); frame(); }).observe(holder);
+      else window.addEventListener('resize', function () { size(); frame(); });
+
+      var prog = 0.5, rot = 0, tx = 0, ty = 0, px = 0, py = 0, live = false, last = 0;
+      M.scroll(function (v) { prog = v; }, { target: box, offset: ['start end', 'end start'] });
+      if (finePointer) {
+        box.addEventListener('pointermove', function (e) {
+          var r = box.getBoundingClientRect();
+          px = ((e.clientX - r.left) / r.width - 0.5) * 2; py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+        box.addEventListener('pointerleave', function () { px = 0; py = 0; });
+      }
+      function frame(t) {
+        t = t || performance.now();
+        var target = (prog - 0.5) * Math.PI * 2.4;   /* faces you when the block is centred, spins through the rest */
+        rot += (target - rot) * 0.09; tx += (px * 0.18 - tx) * 0.08; ty += (py * 0.1 - ty) * 0.08;
+        phone.rotation.y = rot + tx; phone.rotation.x = 0.1 + ty;
+        phone.position.y = Math.sin(t / 900) * 0.04;
+        renderer.render(scene, cam);
+      }
+      function loop(t) { if (!live) return; frame(t); requestAnimationFrame(loop); }
+      new IntersectionObserver(function (es) {
+        var on = es[0].isIntersecting;
+        if (on && !live) { live = true; requestAnimationFrame(loop); } else if (!on) { live = false; }
+      }, { rootMargin: '100px 0px' }).observe(box);
+      frame();
+    }
+  })();
+
+  /* ============================================================
      VIDEO LOOPS: 2.6 second silent hooks play while a card is on screen
      ============================================================ */
   (function loops() {

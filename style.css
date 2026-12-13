@@ -412,6 +412,19 @@ body{padding-bottom:84px}
 .js:not(.nomotion) .stat{border-bottom-color:transparent}
 .stat__line{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left}
 
+
+/* 3D phone: spins with the page (Three.js, loaded only when you get near it) */
+.p3d{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(8px,3vw,40px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,56px)}
+@media(min-width:900px){.p3d{grid-template-columns:5fr 7fr}}
+.p3d__h{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.4vw,84px);line-height:.98;letter-spacing:-.025em;margin-top:18px}
+.p3d__h em{color:var(--hot)}
+.p3d__p{margin-top:18px;max-width:36ch;color:#4a4a52;font-size:clamp(15px,1.5vw,17px)}
+.p3d__stage{position:relative;height:clamp(340px,58vw,580px);width:100%}
+.p3d__cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.p3d__fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.p3d__fb img{height:84%;width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:clamp(18px,3vw,30px);border:6px solid #0b0b0d;box-shadow:0 40px 60px -30px rgba(11,11,13,.6)}
+.p3d.is-3d .p3d__fb{opacity:0;pointer-events:none}
+
 /* services */
 .services{background:var(--paper-2)}
 .serv{margin-top:clamp(40px,5.5vw,72px);border-top:1px solid var(--line)}
