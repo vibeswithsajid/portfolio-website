@@ -174,7 +174,7 @@
     var hw = splitWords(heroH);
     animate(heroLabel, { opacity: [0, 1], y: [10, 0] }, { duration: 0.7, ease: EASE });
     animate(hw, { y: ['115%', '0%'] }, { duration: 1.1, delay: stagger(0.09, { startDelay: 0.15 }), ease: EASE });
-    animate(phones, { opacity: [0, 1], y: [140, 0] }, { duration: 1.3, delay: stagger(0.13, { startDelay: 0.4 }), ease: EASE });
+    animate(phones, { opacity: [0, 1], y: [140, 0] }, { duration: 1.3, delay: stagger(0.13, { startDelay: 0.1 }), ease: EASE });
     animate(heroFoot, { opacity: [0, 1], y: [24, 0] }, { duration: 0.9, delay: 0.9, ease: EASE });
     roleRotator();
     ticker();
@@ -679,7 +679,7 @@
       var sw = W - 0.1, sh = H - 0.1, sg = new T.ShapeGeometry(rr(sw, sh, 0.16), 16);
       var pos = sg.attributes.position, uv = sg.attributes.uv;
       for (var i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + sw / 2) / sw, (pos.getY(i) + sh / 2) / sh);
-      var tex = new T.TextureLoader().load('img/thumbs/01.jpg', function () { frame(); box.classList.add('is-3d'); });
+      var tex = new T.TextureLoader().load('img/thumbs/01.webp', function () { frame(); box.classList.add('is-3d'); });
       tex.colorSpace = T.SRGBColorSpace;
       var cover = (sw / sh) / (9 / 16);           /* crop the 9:16 still to the screen */
       tex.repeat.set(cover, 1); tex.offset.set((1 - cover) / 2, 0);
@@ -809,7 +809,9 @@
       stage.appendChild(f);
     } else if (file) {
       var v = document.createElement('video');
-      v.src = file; v.controls = true; v.autoplay = true; v.playsInline = true;
+      var thumb = card.querySelector('.card__img');
+      if (thumb) v.poster = thumb.currentSrc || thumb.src;
+      v.src = file; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('aria-label', title);
       stage.appendChild(v);
     } else if (watch) {
