@@ -326,7 +326,7 @@
   var dock = $('#dock'), dockMain = $('#dock-main'), dockClips = $('#dock-clips'), dockRuler = $('#dock-ruler'), dockWave = $('#dock-wave');
   var dockPh = $('#dock-ph'), dockTc = $('#dock-tc');
   var SECS = [
-    ['Intro', '.hero', '#8fa0ff'], ['Work', '#work', '#b58cff'], ['Receipts', '#proof', '#ffb454'], ['Services', '#services', '#3fd0b0'],
+    ['Intro', '.hero', '#8fa0ff'], ['Story', '#story', '#d9a8ff'], ['Work', '#work', '#b58cff'], ['Receipts', '#proof', '#ffb454'], ['Services', '#services', '#3fd0b0'],
     ['Process', '#process', '#ff7a6b'], ['Start', '#starter', '#ff86d8'], ['About', '#about', '#6fb7ff'], ['Contact', '#contact', '#c7e86b']
   ];
   var secs = [], TOTAL = 60, activeSec = null;
@@ -428,6 +428,101 @@
   window.addEventListener('load', buildDock);
   window.addEventListener('resize', buildDock);
   if (window.ResizeObserver) { new ResizeObserver(function () { buildDock(); }).observe(document.body); }
+
+
+  /* ============================================================
+     STORY: words light up as the page scrolls
+     ============================================================ */
+  (function story() {
+    var sec = $('#story'), p = $('#story-p');
+    if (!sec || !p || !canAnimate) return;
+    var words = [];
+    (function walk(node, key) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'sw'; w.textContent = part;
+            frag.appendChild(w); words.push(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { walk(n); }
+      });
+    })(p);
+    M.scroll(function (v) {
+      var lit = Math.round(clamp((v - 0.12) / 0.62, 0, 1) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
+    }, { target: sec, offset: ['start start', 'end end'] });
+  })();
+
+  /* ============================================================
+     HOW I EDIT: pinned scene, scroll walks through the steps
+     ============================================================ */
+  (function how() {
+    var sec = $('#process'); if (!sec || !canAnimate) return;
+    var panels = $$('.how__panel', sec), list = $$('#how-list li'), barEl = $('#how-bar'), cur = -1;
+    var wave = $('.viz--wave', sec), r = seededRand(11);
+    if (wave) {
+      var html = '';
+      for (var i = 0; i < 48; i++) html += '<i style="--h:' + Math.round(14 + r() * 50) + 'px;--d:' + (i * 0.04).toFixed(2) + 's"></i>';
+      wave.innerHTML = html;
+    }
+    function set(i) {
+      if (i === cur) return; cur = i;
+      panels.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      list.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+    }
+    set(0);
+    M.scroll(function (v) {
+      barEl.style.transform = 'scaleX(' + clamp((v - 0.05) / 0.9, 0, 1) + ')';
+      set(clamp(Math.floor((v - 0.03) / 0.19), 0, panels.length - 1));
+    }, { target: sec, offset: ['start start', 'end end'] });
+  })();
+
+  /* ============================================================
+     VIDEO LOOPS: 2.6 second silent hooks play while a card is on screen
+     ============================================================ */
+  (function loops() {
+    var vids = $$('.card__vid, .phone__vid');
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (!vids.length || reduce || saver || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          if (!v.src) v.src = v.getAttribute('data-src');
+          var pr = v.play();
+          if (pr && pr.then) pr.then(function () { v.classList.add('is-on'); }, function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.45 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  /* ============================================================
+     ONE INPUT: footage link -> WhatsApp (or email), nothing sent until they press send
+     ============================================================ */
+  (function send() {
+    var form = $('#send'); if (!form) return;
+    var input = $('#send-link'), mail = $('#send-mail');
+    var msg = function () {
+      var link = input.value.trim();
+      return 'Hi Sajid, I want the 4-Reel starter project. Here is my footage: ' + (link || '(link coming)');
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var link = input.value.trim();
+      if (!link) { input.classList.add('is-bad'); input.focus(); return; }
+      input.classList.remove('is-bad');
+      window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg()), '_blank', 'noopener');
+    });
+    input.addEventListener('input', function () { input.classList.remove('is-bad'); });
+    if (mail) mail.addEventListener('click', function () {
+      mail.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('4-Reel starter project') + '&body=' + encodeURIComponent(msg() + '\n\nWhat the videos should do:\nA Reel I like:\nDeadline:');
+    });
+  })();
 
   /* ── video player ── */
   var dlg = $('#player'), stage = $('#player-stage'), cap = $('#player-cap'), closeBtn = $('#player-x'), orig = $('#player-orig');
