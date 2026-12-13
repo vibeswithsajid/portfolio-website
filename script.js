@@ -479,31 +479,84 @@
   })();
 
   /* ============================================================
-     HOW I EDIT: pinned scene, scroll walks through the steps
+     HOW I EDIT: one plain video. Scroll moves to the next step, and a mouse
+     pointer drops that edit onto it. The last step is the finished Reel.
      ============================================================ */
   (function how() {
     var sec = $('#process'); if (!sec || !canAnimate) return;
-    var steps = $$('.how__step', sec), layers = $$('.layer', sec), stack = $('#stack'), cur = -1;
-    var wave = $('.viz--wave', sec), r = seededRand(11), fv = $('.final__vid', sec);
-    if (wave) {
-      var html = '';
-      for (var i = 0; i < 48; i++) html += '<i style="--h:' + Math.round(14 + r() * 50) + 'px;--d:' + (i * 0.04).toFixed(2) + 's"></i>';
-      wave.innerHTML = html;
+    var steps = $$('.how__step', sec), cur = -1, run = 0;
+    var stage = $('#stage'), vid = $('#stage-vid'), ptr = $('#ptr'), rip = $('#ripple'), cap = $('.stage__cap', sec);
+    var drops = $$('.drop', sec), phone = $('.stage__phone', sec);
+    var wave = $('.viz--wave', sec), stageWave = $('.stage__wave', sec), r = seededRand(11);
+    function bars(el, n, min, span, step) {
+      if (!el) return; var h = '';
+      for (var i = 0; i < n; i++) h += '<i style="--h:' + Math.round(min + r() * span) + 'px;--d:' + (i * step).toFixed(2) + 's"></i>';
+      el.innerHTML = h;
+    }
+    bars(wave, 48, 14, 50, 0.04); bars(stageWave, 30, 3, 14, 0.05);
+    var captions = ['Your clip, as it arrives', 'Hook in the first second', 'Hook in the first second', 'Hook in the first second', 'Hook in the first second'];
+    var targets = [[0.5, 0.5], [0.5, 0.62], [0.5, 0.38], [0.5, 0.84], [0.5, 0.9]];
+
+    function geo(i) {
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      var pl = phone.offsetLeft, pt = phone.offsetTop, pw = phone.offsetWidth, ph = phone.offsetHeight;
+      var cw = drops[i].offsetWidth || 50, chh = drops[i].offsetHeight || 24;
+      var home = { x: Math.max(2, pl * 0.5 - cw * 0.5), y: sh * (0.12 + i * 0.17) };
+      var tg = { x: pl + pw * targets[i][0] - cw / 2, y: pt + ph * targets[i][1] - chh / 2 };
+      return { home: home, tg: tg, ox: cw * 0.35, oy: chh * 0.4 };
+    }
+    function put(el, x, y, o, s) { animate(el, { x: x, y: y, opacity: o, scale: s == null ? 1 : s }, { duration: 0 }); }
+    function pulse(x, y) {
+      put(rip, x, y, 0.9, 0.3);
+      animate(rip, { scale: [0.3, 1.5], opacity: [0.9, 0] }, { duration: 0.6, ease: 'easeOut' });
+    }
+    function look(i) {
+      stage.setAttribute('data-s', i);
+      cap.textContent = captions[i];
+    }
+    function play(i, back) {
+      var t = ++run, g = geo(i);
+      drops.forEach(function (d, k) { if (k !== i) put(d, 0, 0, 0); });
+      if (back || cur < 0) {
+        look(i);
+        put(drops[i], 0, 0, 0);
+        put(ptr, g.tg.x + g.ox, g.tg.y + g.oy, i === 0 && cur < 0 ? 0 : 1);
+        return;
+      }
+      look(Math.max(0, i - 1));
+      put(drops[i], g.home.x, g.home.y, 0, 1);
+      animate(ptr, { x: g.home.x + g.ox, y: g.home.y + g.oy, opacity: 1 }, { duration: 0.6, ease: EASE });
+      var later = function (ms, fn) { setTimeout(function () { if (t === run) fn(); }, ms); };
+      later(450, function () { animate(drops[i], { opacity: 1 }, { duration: 0.2 }); });
+      later(620, function () { pulse(g.home.x + g.ox, g.home.y + g.oy); animate(ptr, { scale: [1, 0.85, 1] }, { duration: 0.25 }); });
+      later(780, function () {
+        animate(drops[i], { x: g.tg.x, y: g.tg.y, scale: 0.9 }, { duration: 0.8, ease: EASE });
+        animate(ptr, { x: g.tg.x + g.ox, y: g.tg.y + g.oy }, { duration: 0.8, ease: EASE });
+      });
+      later(1650, function () {
+        pulse(g.tg.x + g.ox, g.tg.y + g.oy);
+        animate(drops[i], { opacity: 0, scale: 0.6 }, { duration: 0.3 });
+        look(i);
+      });
     }
     function set(i) {
-      if (i === cur) return; cur = i;
+      if (i === cur) return;
+      var back = i < cur;
       steps.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
-      layers.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-done', k < i); });
-      var last = i === steps.length - 1;
-      if (stack) stack.classList.toggle('is-final', last);
-      if (fv) {
-        if (last) { if (!fv.src) fv.src = fv.getAttribute('data-src'); var pr = fv.play(); if (pr && pr.catch) pr.catch(function () {}); } else { fv.pause(); }
-      }
+      play(i, back);
+      cur = i;
     }
-    set(0);
+    cur = 0; steps[0].classList.add('is-on'); look(0);
+    var g0 = geo(0); put(ptr, g0.home.x, g0.home.y, 0);
+    var playing = false, intro = false;
     M.scroll(function (v) {
+      var on = v > 0.005 && v < 0.995;
+      if (on && !intro) { intro = true; if (clamp(Math.floor((v - 0.03) / 0.19), 0, 4) === 0) play(0, false); }
+      if (vid && on !== playing) {
+        playing = on;
+        if (on) { if (!vid.src) vid.src = vid.getAttribute('data-src'); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else { vid.pause(); }
+      }
       set(clamp(Math.floor((v - 0.03) / 0.19), 0, steps.length - 1));
-      if (stack && cur < steps.length - 1) stack.style.setProperty('--rz', (-38 + v * 70).toFixed(1) + 'deg');
     }, { target: sec, offset: ['start start', 'end end'] });
   })();
 
@@ -529,6 +582,33 @@
       });
       tile.addEventListener('pointerleave', function () { spin.style.animation = ''; spin.style.transform = ''; });
     });
+
+    /* Scroll morph: the five logos start as one pile in the middle of the row,
+       then fly out, spin and lock into their slots as the page scrolls. */
+    var row = $('.tools__row'); if (!row || !canAnimate) return;
+    var tiles = $$('.tool', row);
+    var spinZ = [-140, 110, -90, 160, -120], spinY = [70, -80, 60, -70, 90];
+    var eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var home = [];
+    function measure() {
+      tiles.forEach(function (t) { t.style.transform = 'none'; });
+      var rr = row.getBoundingClientRect(), cx = rr.left + rr.width / 2, cy = rr.top + rr.height / 2;
+      home = tiles.map(function (t) { var b = t.getBoundingClientRect(); return { x: cx - (b.left + b.width / 2), y: cy - (b.top + b.height / 2) }; });
+    }
+    function paint(v) {
+      tiles.forEach(function (t, k) {
+        var p = eo(clamp((v - k * 0.06) / 0.6, 0, 1)), q = 1 - p, h = home[k] || { x: 0, y: 0 };
+        t.style.transform = 'translate3d(' + (h.x * q).toFixed(1) + 'px,' + (h.y * q).toFixed(1) + 'px,0) rotateZ(' + (spinZ[k] * q).toFixed(1) + 'deg) rotateY(' + (spinY[k] * q).toFixed(1) + 'deg) scale(' + (0.35 + 0.65 * p).toFixed(3) + ')';
+        t.style.opacity = clamp(p * 2.2, 0, 1).toFixed(2);
+        t.style.filter = q > 0.02 ? 'blur(' + (q * 7).toFixed(1) + 'px)' : '';
+        var name = $('.tool__name', t); if (name) name.style.opacity = clamp((p - 0.7) / 0.3, 0, 1).toFixed(2);
+        var landed = p >= 1; if (landed !== t.classList.contains('is-landed')) t.classList.toggle('is-landed', landed);
+      });
+    }
+    measure(); paint(0);
+    window.addEventListener('resize', function () { measure(); paint(lastV); });
+    var lastV = 0;
+    M.scroll(function (v) { lastV = v; paint(v); }, { target: row, offset: ['start 92%', 'start 38%'] });
   })();
 
   /* ============================================================
